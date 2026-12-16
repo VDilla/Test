@@ -6,10 +6,15 @@ from pathlib import Path
 
 PROMPT_VERSION = "v1"
 _PROMPT_DIR = Path(__file__).parent
+_PROJECT_ROOT = Path(__file__).resolve().parents[3]
+_RAG_PROMPT_DIR = _PROJECT_ROOT / "Briefly_RAG" / "briefly_ai" / "prompts"
 
 
 def load_prompt(name: str) -> str:
-    path = _PROMPT_DIR / f"{name}_{PROMPT_VERSION}.txt"
+    filename = f"{name}_{PROMPT_VERSION}.txt"
+    path = _PROMPT_DIR / filename
+    if not path.is_file():
+        path = _RAG_PROMPT_DIR / filename
     return path.read_text(encoding="utf-8")
 
 
