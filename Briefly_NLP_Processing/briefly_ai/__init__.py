@@ -1,5 +1,7 @@
 """Briefly AI: NLP, RAG, planning, voice transcription, and academic-integrity package."""
 
+__path__ = __import__("pkgutil").extend_path(__path__, __name__)
+
 from briefly_ai.config import AIConfig
 from briefly_ai.exceptions import (
     AudioError,

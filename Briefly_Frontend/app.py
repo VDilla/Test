@@ -8,11 +8,19 @@ from __future__ import annotations
 import base64
 import html
 import math
+import sys
 import time
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import streamlit as st
+
+# backend.py and the briefly_* packages live in sibling folders. Add them to the import path so this file
+# also works when it is the deployment's main file (not only when started through the root app.py).
+_REPO = Path(__file__).resolve().parent.parent
+for _name in ("Briefly_Backend", "Briefly_NLP_Processing", "Briefly_RAG"):
+    if str(_REPO / _name) not in sys.path:
+        sys.path.append(str(_REPO / _name))
 
 import bridge
 from backend import (GENERIC_RESET_MESSAGE, SESSION_CHOICES, Assignment, BackendError, PasswordRequired, SessionExpired,
